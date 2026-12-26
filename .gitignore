@@ -1,0 +1,9 @@
+/build*/
+*.skprx
+*.zip
+*.log
+*.bin
+/native-bar/
+/native-diagnostic/
+/native_trace.h
+/release/
