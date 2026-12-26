@@ -1,36 +1,56 @@
 # VitaBTVolume
 
-Use the PS Vita volume buttons and native volume indicator with Bluetooth headphones that play audio but leave the system volume bar greyed out. No VPK or companion app is required.
+**[Download plugin](https://github.com/Disc13/VitaBTVolume/releases/latest/download/vitabtvolume.skprx)** · [All releases](https://github.com/Disc13/VitaBTVolume/releases) · [简体中文](README.md)
 
-**[Download vitabtvolume.skprx](https://github.com/Disc13/VitaBTVolume/releases/latest/download/vitabtvolume.skprx)** · [Release notes and checksum](https://github.com/Disc13/VitaBTVolume/releases/latest) · [中文安装教程](README.md)
+VitaBTVolume restores hardware volume controls and the native volume bar on PS Vita when connecting Bluetooth headphones greys out the volume bar.
 
-The test build was verified on a PS Vita running firmware 3.65 with vivo TWS 3e earbuds. The release removes diagnostic logging. Other device and firmware combinations remain unverified. If your headphones already respond to the Vita buttons, the two volume controls could act together.
+Hold a button to adjust continuously, press both to mute, and keep your volume setting across restarts. The plugin starts automatically. The Vita still controls the built-in speakers and wired headphones as usual.
 
 ## Installation
 
-1. Use a PS Vita with taiHEN kernel plugin support and VitaShell. Back up your active taiHEN configuration, usually `ur0:tai/config.txt`. If both ux0 and ur0 contain a configuration, edit only the active one.
-2. Transfer **vitabtvolume.skprx** via FTP or USB. Use VitaShell to place it at `ur0:tai/vitabtvolume.skprx`. Keep the filename lowercase.
-3. Add the path below your existing `*KERNEL` heading, before the next section. Keep all other necessary entries, especially storage drivers. Disable overlapping volume or Bluetooth audio plugins for the first test.
+You need a PS Vita with taiHEN plugin support and VitaShell. If the volume buttons already work with your Bluetooth headphones, you can skip this plugin.
 
-   ```ini
-   *KERNEL
+1. [Download vitabtvolume.skprx](https://github.com/Disc13/VitaBTVolume/releases/latest/download/vitabtvolume.skprx) and transfer it to your Vita over USB or FTP.
+2. In VitaShell, copy the file to `ur0:tai/`. Check that the full path is `ur0:tai/vitabtvolume.skprx`.
+3. Back up and open your active `config.txt`, usually `ur0:tai/config.txt`. Add **only the following line** at the end of the existing `*KERNEL` section, before the next heading that starts with `*`.
+
+   ```text
    ur0:tai/vitabtvolume.skprx
    ```
 
-4. Save and reboot fully. Do not hot-load or unload. When upgrading, replace the existing file and reboot without duplicating its entry.
-5. Keep the earbuds out of your ears for the first test. If the plugin is inactive, audio may play at full volume. Connect, play game or home screen music, wait two seconds and press Volume Down.
+4. Save the file and reboot your Vita.
+
+**Keep your headphones off for the first test.** Connect them, play music in a game or on the home screen, and press Volume Down a few times. Check that the volume has dropped before putting them on.
 
 ## Controls
 
-- Tap + or − for 2 dB steps. Hold to repeat. The range is −60 to 0 dB, with −12 dB as the initial setting.
-- Press both buttons together to toggle mute. Volume Up also restores the previous level. Pressing Down at the minimum mutes.
-- The first two audible levels share one bar segment. Zero indicates mute. The indicator may lag during rapid changes.
-- The last setting is shared by all headsets and saved after about 1.2 seconds in `ur0:data/VitaBTVolume/config.bin`. Rename that file and reboot to reset.
+Use the volume buttons on top of the Vita while Bluetooth audio is playing.
 
-## Troubleshooting
+| Action | Result |
+| --- | --- |
+| Tap `+` or `−` | Raise or lower the volume by one step |
+| Hold `+` or `−` | Adjust continuously |
+| Press `+` and `−` together | Mute or unmute |
+| Press `+` while muted | Restore the previous level |
 
-The plugin listens for buttons while compatible Bluetooth music is streaming. Pairing alone is insufficient. It processes 2048-byte stereo PCM blocks and leaves other formats, speakers and wired audio alone. Native indicator support requires a matching Bluetooth route and system control mode. If the bar stays grey, [report your firmware, headset, playback scenario and other audio plugins](https://github.com/Disc13/VitaBTVolume/issues).
+The plugin remembers one setting for all Bluetooth headphones. It starts at −12 dB and adjusts in 2 dB steps up to the original volume.
 
-To uninstall, comment out the plugin line with `#`, reboot and remove the file. If startup fails on an Enso setup supporting plugin bypass, hold L while powering on and restore the backed-up configuration.
+## FAQ
 
-See the [Chinese README](README.md) for build commands and references.
+**Why don’t the buttons work after I connect?**
+
+Start playing audio first. The plugin responds to button presses only while Bluetooth audio is streaming. If the buttons still do nothing, check that the path in your active `config.txt` matches the file location. Try temporarily disabling other volume or Bluetooth audio plugins and rebooting.
+
+**Why does the sound change but the bar stays still?**
+
+The two quietest audible levels share one segment. The bar may also take a moment to catch up with rapid button presses. If it stays grey, [open an issue](https://github.com/Disc13/VitaBTVolume/issues) with your firmware version, headphone model and any other audio plugins you use.
+
+**How do I update, reset or uninstall?**
+
+- **Update** — Replace `ur0:tai/vitabtvolume.skprx` and reboot. Keep the existing configuration entry.
+- **Reset volume** — Rename `ur0:data/VitaBTVolume/config.bin` to `config.bin.bak` and reboot.
+- **Uninstall** — Add `#` at the start of the plugin line, save and reboot. You can then delete the plugin file. If the Vita fails to boot and your Enso setup supports skipping plugins, hold `L` while powering on and restore your configuration backup.
+
+---
+
+[Report an issue](https://github.com/Disc13/VitaBTVolume/issues) · [Build instructions and credits](BUILD.md)
